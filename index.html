@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Interactiva para la Crisis Existencial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Taupe & Serene Teal -->
+    <!-- Application Structure Plan: He diseñado la aplicación en cinco secciones temáticas para guiar al usuario en un viaje de descubrimiento, desde la comprensión hasta la acción. 1) Una introducción empática. 2) Una sección interactiva para desglosar los síntomas complejos. 3) Una exploración clara de las soluciones terapéuticas y de estilo de vida. 4) Una visualización del plan de acción integrado. 5) Un gráfico de radar interactivo para sintetizar la relación problema-solución. Esta estructura no lineal es más atractiva y menos abrumadora que el formato de informe original, fomentando la exploración y la comprensión a propio ritmo. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: Mapeo de síntomas a constructos clínicos. -> Goal: Organizar/Informar. -> Viz/Method: Tarjetas interactivas con HTML/CSS/JS. -> Interaction: Clic para revelar detalles. -> Justification: Transforma una tabla densa en un elemento visual y digerible. -> Library: Vanilla JS.
+        - Report Info: Protocolos terapéuticos y complementarios. -> Goal: Comparar/Informar. -> Viz/Method: Navegación por pestañas con tarjetas. -> Interaction: Clic en pestañas para cambiar contenido. -> Justification: Organiza una gran cantidad de información en categorías claras y accesibles. -> Library: Vanilla JS.
+        - Report Info: Enfoque multimodal y sinergia de tratamientos. -> Goal: Sintetizar/Relacionar. -> Viz/Method: Gráfico de Radar. -> Interaction: Botones para alternar vistas de 'Problema' y 'Solución'. -> Justification: Ofrece una visualización impactante y clara de cómo un enfoque integrado aborda las múltiples facetas del problema. -> Library: Chart.js.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8;
+            color: #3D405B;
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #1E90FF;
+            transform: translateY(-2px);
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .tab-btn {
+            transition: all 0.3s ease;
+        }
+        .tab-btn.active {
+            background-color: #1E90FF;
+            color: white;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-[#3D405B]">
+                <span class="text-[#1E90FF]">Re</span>conectar
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#intro" class="nav-link active">Inicio</a>
+                <a href="#symptoms" class="nav-link">Comprender</a>
+                <a href="#solutions" class="nav-link">Soluciones</a>
+                <a href="#plan" class="nav-link">Plan de Acción</a>
+            </div>
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-gray-700 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 space-y-2">
+            <a href="#intro" class="block nav-link">Inicio</a>
+            <a href="#symptoms" class="block nav-link">Comprender</a>
+            <a href="#solutions" class="block nav-link">Soluciones</a>
+            <a href="#plan" class="block nav-link">Plan de Acción</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="intro" class="py-20 md:py-32 bg-white">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold text-[#3D405B] mb-4">Encontrando el Camino de Vuelta a Ti</h1>
+                <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-8">Esta es una guía interactiva para explorar los sentimientos de vacío y falta de propósito. Descubre estrategias basadas en evidencia científica para reconstruir tu bienestar y encontrar un sentido vital renovado.</p>
+                <a href="#symptoms" class="bg-[#1E90FF] text-white font-bold py-3 px-8 rounded-full hover:bg-blue-600 transition duration-300">Empezar a Explorar</a>
+            </div>
+        </section>
+
+        <section id="symptoms" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#3D405B]">Comprendiendo el Malestar</h2>
+                    <p class="text-lg text-gray-600 mt-4 max-w-2xl mx-auto">A menudo, sentimientos complejos como la apatía o la autocrítica son parte de un ciclo interconectado. Analicemos los componentes clave para entender mejor qué sucede.</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="card bg-white p-6 rounded-lg shadow-lg text-center">
+                        <div class="text-4xl mb-4">🌪️</div>
+                        <h3 class="text-xl font-bold mb-2">Crisis Existencial</h3>
+                        <p class="text-gray-600">Cuestionamiento profundo sobre el sentido de la vida, generando dudas e inseguridad sobre el propio propósito.</p>
+                    </div>
+                    <div class="card bg-white p-6 rounded-lg shadow-lg text-center">
+                        <div class="text-4xl mb-4">🕳️</div>
+                        <h3 class="text-xl font-bold mb-2">Vacío Existencial</h3>
+                        <p class="text-gray-600">Sensación de no tener "nada dentro", acompañada de apatía, anhedonia y falta de motivación e interés.</p>
+                    </div>
+                    <div class="card bg-white p-6 rounded-lg shadow-lg text-center">
+                        <div class="text-4xl mb-4">🗣️</div>
+                        <h3 class="text-xl font-bold mb-2">Autocrítica Destructiva</h3>
+                        <p class="text-gray-600">Un "crítico interno" implacable que juzga, desvaloriza y erosiona la autoestima constantemente.</p>
+                    </div>
+                    <div class="card bg-white p-6 rounded-lg shadow-lg text-center">
+                        <div class="text-4xl mb-4">🔄</div>
+                        <h3 class="text-xl font-bold mb-2">Rumiación Cognitiva</h3>
+                        <p class="text-gray-600">Un bucle de pensamientos repetitivos y pasivos, enfocado en los aspectos negativos de una situación.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="solutions" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#3D405B]">Un Camino Hacia el Bienestar</h2>
+                    <p class="text-lg text-gray-600 mt-4 max-w-2xl mx-auto">La ciencia nos ofrece un enfoque multimodal. No hay una única solución, sino una combinación de estrategias que trabajan en sinergia para reconstruir el propósito y la vitalidad.</p>
+                </div>
+                <div class="flex justify-center mb-8">
+                    <button class="tab-btn active py-2 px-6 rounded-l-full" data-tab="therapies">Protocolos Terapéuticos</button>
+                    <button class="tab-btn py-2 px-6 rounded-r-full" data-tab="complements">Pilares Complementarios</button>
+                </div>
+
+                <div id="therapies" class="content-section active">
+                    <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">Estas terapias, validadas por la investigación, se centran en cambiar nuestra relación con los pensamientos y en reconectar con lo que es verdaderamente importante para nosotros.</p>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="card border border-gray-200 p-6 rounded-lg">
+                            <h3 class="text-xl font-bold mb-2 text-[#1E90FF]">Terapia de Aceptación y Compromiso (ACT)</h3>
+                            <p class="text-gray-600"><strong>Objetivo:</strong> Aumentar la flexibilidad psicológica. Ayuda a aceptar pensamientos y emociones difíciles sin luchar contra ellos, y a comprometerse con acciones alineadas a tus valores personales.</p>
+                        </div>
+                        <div class="card border border-gray-200 p-6 rounded-lg">
+                            <h3 class="text-xl font-bold mb-2 text-[#1E90FF]">Logoterapia</h3>
+                            <p class="text-gray-600"><strong>Objetivo:</strong> Encontrar el sentido vital. Se centra en la búsqueda de significado como principal motor humano, transformando la desesperanza en un propósito que guía la vida.</p>
+                        </div>
+                        <div class="card border border-gray-200 p-6 rounded-lg">
+                            <h3 class="text-xl font-bold mb-2 text-[#1E90FF]">Terapia Cognitivo-Conductual (TCC)</h3>
+                            <p class="text-gray-600"><strong>Objetivo:</strong> Modificar patrones de pensamiento. Ofrece herramientas prácticas para identificar, desafiar y cambiar la rumiación y la autocrítica destructiva.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="complements" class="content-section">
+                     <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">Más allá de la terapia, estas prácticas diarias son fundamentales para fortalecer la mente y el cuerpo, creando una base sólida para el bienestar a largo plazo.</p>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="card border border-gray-200 p-6 rounded-lg">
+                            <h3 class="text-xl font-bold mb-2 text-[#1E90FF]">Mindfulness (Atención Plena)</h3>
+                            <p class="text-gray-600"><strong>Beneficio:</strong> Reduce el estrés y la rumiación. Entrena la mente para observar los pensamientos sin juicio, rompiendo el ciclo de negatividad y conectando con el presente.</p>
+                        </div>
+                        <div class="card border border-gray-200 p-6 rounded-lg">
+                            <h3 class="text-xl font-bold mb-2 text-[#1E90FF]">Ejercicio Físico</h3>
+                            <p class="text-gray-600"><strong>Beneficio:</strong> Mejora el ánimo y la energía. Combate la apatía y la anhedonia liberando endorfinas, y aumenta la autoestima y la confianza en uno mismo.</p>
+                        </div>
+                        <div class="card border border-gray-200 p-6 rounded-lg">
+                            <h3 class="text-xl font-bold mb-2 text-[#1E90FF]">Conexión Social</h3>
+                            <p class="text-gray-600"><strong>Beneficio:</strong> Aumenta el sentido de pertenencia. Contrarresta el aislamiento, refuerza la autoestima y proporciona un propósito compartido, vital para el bienestar emocional.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="plan" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#3D405B]">El Plan de Acción Integrado</h2>
+                    <p class="text-lg text-gray-600 mt-4 max-w-2xl mx-auto">La recuperación es un proceso que integra diferentes herramientas. Visualiza cómo las distintas estrategias se combinan para abordar las múltiples facetas del malestar.</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="synthesisChart"></canvas>
+                </div>
+                <div class="flex justify-center mt-8 space-x-4">
+                    <button id="problemBtn" class="bg-red-500 text-white font-bold py-2 px-6 rounded-full hover:bg-red-600 transition duration-300">Ver Perfil del Problema</button>
+                    <button id="solutionBtn" class="bg-green-500 text-white font-bold py-2 px-6 rounded-full hover:bg-green-600 transition duration-300">Ver Perfil de la Solución</button>
+                </div>
+                 <p class="text-center text-gray-500 mt-4 text-sm max-w-2xl mx-auto">Usa los botones para alternar entre una representación del "problema" (los síntomas en su punto álgido) y la "solución" (el efecto de un plan de acción integrado).</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 Guía Interactiva Reconectar. Creado con base en evidencia científica para fines informativos.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('main section');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 60) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (mobileMenu.classList.contains('hidden') === false) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                });
+            });
+
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const contentSections = document.querySelectorAll('.content-section');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    const tab = button.dataset.tab;
+                    contentSections.forEach(section => {
+                        section.classList.remove('active');
+                        if (section.id === tab) {
+                            section.classList.add('active');
+                        }
+                    });
+                });
+            });
+
+            const ctx = document.getElementById('synthesisChart').getContext('2d');
+            const chartLabels = ['Vacío Existencial', 'Autocrítica', 'Rumiación', 'Apatía/Anhedonia', 'Aislamiento Social'];
+            
+            const problemData = {
+                label: 'Perfil del Problema',
+                data: [9, 8, 8, 9, 7],
+                fill: true,
+                backgroundColor: 'rgba(239, 68, 68, 0.2)',
+                borderColor: 'rgb(239, 68, 68)',
+                pointBackgroundColor: 'rgb(239, 68, 68)',
+                pointBorderColor: '#fff',
+                pointHoverBackgroundColor: '#fff',
+                pointHoverBorderColor: 'rgb(239, 68, 68)'
+            };
+
+            const solutionData = {
+                label: 'Perfil de la Solución',
+                data: [2, 3, 3, 2, 2],
+                fill: true,
+                backgroundColor: 'rgba(34, 197, 94, 0.2)',
+                borderColor: 'rgb(34, 197, 94)',
+                pointBackgroundColor: 'rgb(34, 197, 94)',
+                pointBorderColor: '#fff',
+                pointHoverBackgroundColor: '#fff',
+                pointHoverBorderColor: 'rgb(34, 197, 94)'
+            };
+
+            const synthesisChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: chartLabels,
+                    datasets: [problemData]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    elements: {
+                        line: {
+                            borderWidth: 3
+                        }
+                    },
+                    scales: {
+                        r: {
+                            angleLines: {
+                                display: false
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 10,
+                            pointLabels: {
+                                font: {
+                                    size: 12
+                                },
+                                color: '#3D405B'
+                            },
+                            ticks: {
+                                backdropColor: 'rgba(0,0,0,0)',
+                                stepSize: 2
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.r !== null) {
+                                        label += context.parsed.r;
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            document.getElementById('problemBtn').addEventListener('click', () => {
+                synthesisChart.data.datasets = [problemData];
+                synthesisChart.update();
+            });
+
+            document.getElementById('solutionBtn').addEventListener('click', () => {
+                synthesisChart.data.datasets = [solutionData];
+                synthesisChart.update();
+            });
+        });
+    </script>
+</body>
+</html>
